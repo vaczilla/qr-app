@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# runtime / cache
+*.pid
+*.seed
+.cache/
+coverage/
+dist/
+build/
+
+# Glitch / local data
+.data/
+.config/
+.bash_history
+.node-gyp/
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/

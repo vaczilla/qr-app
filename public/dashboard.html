@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#0d6efd">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="https://cdn.glitch.global/59040f8f-2030-41d7-9001-7b81b2a8afc6/favicon3.png?v=1730223654493">
+    <title>QR Redirect</title>
+    
+    <!-- Fonturi Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    
+    <!-- Include Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    
+    <!-- iconite font-awesome  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- biblioteca pentru QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.qrcode/1.0/jquery.qrcode.min.js"></script>
+    <!-- Include QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Include Chart.js Library for Statistics Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.0.1/dist/chart.umd.min.js"></script>
+        <!-- Include Bootstrap JS (opțional pentru componente JS) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <style>
+      body {
+        background-color: #f8f9fa;
+        padding: 18px !important;
+      }
+
+      h1,
+      h2 {
+        color: #343a40;
+      }
+
+      .container {
+        max-width: 800px;
+      }
+
+      .form-control,
+      .btn {
+        margin-bottom: 10px;
+      }
+
+      .section {
+        border: 1px solid #ced4da;
+        padding: 15px;
+        background-color: #f1f3f5;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+
+      .section h3 {
+        margin-bottom: 10px;
+        font-size: 1.25rem;
+      }
+
+      .section label {
+        font-weight: bold;
+      }
+
+      .card {
+        border: 1px solid #ced4da;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease-in-out;
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+      }
+
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px
+      }
+
+      .qr-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 10px 0;
+      }
+
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px
+      }
+
+      .card-footer button {
+        margin-left: 4px;
+        margin-right: 4px;
+      }
+
+      .card-title {
+        font-size: 1.2rem;
+        color: #3384e5;
+        font-weight: bold;
+      }
+      
+      .add-rparola-dataexp {
+      border: 1px solid #ced4da; /* Culoarea marginii */
+      padding: 20px; /* Spațiu interior */
+      background-color: #cde1f9; /* Culoarea de fundal #f9d332*/
+      border-radius: 8px; /* Colțuri rotunjite */
+      margin-top: 15px; /* Spațiu de sus */
+      }
+
+      .small-title {
+      font-size: 1.5rem; /* Ajustează această valoare după preferințe */
+      }
+      
+      .custom-title {
+      font-size: 1.6rem; /* Ajustează această valoare după preferințe */
+      color: #343a40; /* Culoarea textului */
+      text-align: center; /* Centrează textul */
+      }
+      
+      .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgb(0,0,0); 
+            background-color: rgba(0,0,0,0.4); 
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; 
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+      .roboto-thin {
+  font-family: "Roboto", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.roboto-light {
+  font-family: "Roboto", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.roboto-regular {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.roboto-medium {
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.roboto-bold {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.roboto-black {
+  font-family: "Roboto", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+.roboto-thin-italic {
+  font-family: "Roboto", sans-serif;
+  font-weight: 100;
+  font-style: italic;
+}
+
+.roboto-light-italic {
+  font-family: "Roboto", sans-serif;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.roboto-regular-italic {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.roboto-medium-italic {
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.roboto-bold-italic {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.roboto-black-italic {
+  font-family: "Roboto", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+.custom-font-size {
+  font-size: 0.9rem; /* Schimbă dimensiunea fontului după preferințele tale */
+}
+  .modal { display: none; /* Ascunsă în mod implicit */ position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); }
+  .modal-content { background-color: #fefefe; margin: 15% auto; padding: 20px; border: 1px solid #888; width: 80%; max-width: 400px; }
+  .close { float: right; font-size: 28px; font-weight: bold; cursor: pointer; 
+}
+  .modal {
+    display: none; /* Inițial ascunsă */
+    position: fixed;
+    z-index: 1000; /* În față de restul conținutului */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Fundal semi-transparent */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Conținutul din interiorul ferestrei */
+.modal-content {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Buton de închidere */
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 18px;
+    color: #555;
+    cursor: pointer;
+}
+
+/* Stiluri pentru input-uri și butoane */
+.modal-content input,
+.modal-content button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+      .modal-content button {
+        background-color: #5cb85c;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      .modal-content button:hover {
+        background-color: #4cae4c;
+      }
+       /* Stiluri pentru layout */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Bara de navigare sus */
+        .navbar {
+            background-color: #f7f9fb;
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* Iconița de meniu */
+        .menu-icon {
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-right: 1rem;
+            color: #273144;
+            align-items: center;
+        }
+
+        /* Meniu lateral */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px; /* Inițial ascuns în afara vizibilității */
+            width: 200px;
+            height: 100%;
+            background-color: #343a40;
+            color: white;
+            padding-top: 60px;
+            transition: left 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sidebar.open {
+            left: 0; /* Se deschide pe ecran */
+        }
+
+        /* Linkuri din meniu */
+        .sidebar a {
+            padding: 15px 20px;
+            text-decoration: none;
+            font-size: 1rem;
+            color: white;
+            display: block;
+        }
+
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+  /* Stilul pentru fundalul semitransparent */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: none; /* Ascuns inițial */
+        z-index: 1000;
+    }
+
+    .overlay.show {
+        display: block; /* Vizibil când meniul este deschis */
+    }
+      .logout-link {
+       position: absolute;
+       bottom: 0;
+}
+      .fraunces-custom {
+  font-family: "Fraunces", serif;
+  font-optical-sizing: auto;
+  font-weight: 700; /* Setați greutatea dorită */
+  font-style: normal;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+}
+      .add-redirect-section {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    /* box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1); */
+    max-width: 800px;
+    margin: 0 auto;
+    border: 0px solid #f8f9fa;
+}
+.form-group-flex {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        padding: 0 10px;
+        background-color: #ffffff;
+}
+
+    .icon-style {
+        font-size: 1.1rem;
+        color: #7285a5;
+        margin-right: 10px;
+}
+
+    .input-flex {
+        flex: 1;
+        padding: 0.5rem;
+        font-size: 1rem;
+        border: none;
+        outline: none;
+}
+
+    .input-flex:focus {
+        box-shadow: none;
+}
+   .sidebar-logo {
+    text-align: center; /* Centrează imaginea */
+    margin-bottom: 20px; /* Distanță față de restul meniului */
+}
+
+   .sidebar-image {
+    width: 100px; /* Dimensiunea imaginii, ajustează după necesități */
+    height: auto;
+    border-radius: 0%; /* Transformă într-un cerc, opțional */
+}
+    .modal-label {
+      margin-top: 1rem; /* Spațiu deasupra etichetei */
+      margin-bottom: -10; /* Elimină spațiul de sub etichetă */
+      font-weight: bold;
+      font-size: 1rem;
+      display: inline-block; /* Elimină spațiul vertical suplimentar */
+}
+
+   .modal-input {
+      margin: 0; /* Elimină toate marginile implicite */
+      padding: 0.75rem;
+      width: 100%;
+      box-sizing: border-box; /* Asigură dimensiunea corectă */
+}
+    .form-group {
+      margin-bottom: 0.1rem; /* Adaugă spațiu între fiecare secțiune etichetă-câmp */
+      
+</style>
+    
+    
+  </head>
+<body>
+  <div class="container">
+    <!-- Navbar sus în pagină -->
+    <div class="navbar d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <!-- Iconița de meniu -->
+            <i class="fas fa-bars menu-icon" onclick="toggleMenu()" style="cursor: pointer; margin-right: 15px;"></i>
+            <h1 style="margin: 0; font-size: 1.5rem;"></h1>
+        </div>
+    </div>
+  <!-- Fundalul semitransparent -->
+    <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+    <!-- Meniul lateral -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <img src="https://cdn.glitch.global/59040f8f-2030-41d7-9001-7b81b2a8afc6/logo_meniu.png?v=1730620037429" alt="Logo" class="sidebar-image">
+    </div>
+        <a href="https://utmbuilder.net/" target="_blank"><i class="fas fa-link"></i>&nbsp;&nbsp;UTM Builder</a>
+        <a href="https://analytics.google.com/analytics/web/?authuser=0" target="_blank"><i class="fas fa-chart-line"></i>&nbsp;&nbsp;Google Analytics</a>
+        <a href="https://mailchimp.com/" target="_blank"><i class="fa-regular fa-envelope"></i>&nbsp;&nbsp;Mailcimp</a>
+        <a href="/logout" target="_blank" class="logout-link"><i class="fas fa-sign-out-alt"></i>&nbsp;&nbsp;Logout</a>
+    </div>
+
+<div class="image-container" style="display: flex; justify-content: center; padding: 0 20px;">
+    <img id="logoutImage" src="https://cdn.glitch.global/59040f8f-2030-41d7-9001-7b81b2a8afc6/gol.png?v=1730570949516" alt="Descriere Imagine" style="height: auto; width: 100%; max-width: 600px; margin-top: 0px;">
+    </div>
+
+    
+<div class="section add-redirect-section">
+    <h1 class="text-center mb-4 fraunces-custom" style="font-size: 1.6rem; color: #273144;">Adaugă redirecționare</h1>
+    <form id="redirectForm">
+        <!-- Câmp pentru numele redirecționării -->
+        <div class="mb-3">
+            <label for="redirectName" class="form-label">Nume Redirecționare:</label>
+            <div class="form-group-flex">
+                <i class="fas fa-tag icon-style"></i> <!-- Iconița pentru Nume Redirecționare -->
+                <input type="text" class="input-flex" id="redirectName" name="redirectName" placeholder="Introduceți numele redirecționării" required />
+            </div>
+        </div>
+        <!-- Câmp pentru ruta redirecționării -->
+        <div class="mb-3">
+            <label for="route" class="form-label">Ruta (ex: google):</label>
+            <div class="form-group-flex">
+                <i class="fas fa-route icon-style"></i>
+                <input type="text" class="input-flex" id="route" name="route" placeholder="Introduceți ruta" required />
+            </div>
+        </div>
+        <!-- Câmp pentru URL-ul redirecționării -->
+        <div class="mb-3">
+            <label for="url" class="form-label">URL (ex: https://www.google.com):</label>
+            <div class="form-group-flex">
+                <i class="fas fa-link icon-style"></i>
+                <input type="text" class="input-flex" id="url" name="url" placeholder="Introduceți URL-ul" required />
+            </div>
+        </div>
+        <!-- Butonul pentru a adăuga redirecționarea -->
+        <button type="submit" class="btn btn-primary w-100">Adaugă redirecționare</button>
+    </form>
+</div>
+
+
+
+        <!-- Secțiunea pentru Parolă și Data de expirare -->
+        <div class="section add-rparola-dataexp">
+          <h3>Setări Avansate</h3>
+          <div class="mb-3">
+            <label for="password" class="form-label">Parolă (opțional):</label>
+            <input
+              type="text"
+              class="form-control"
+              id="password"
+              name="password"
+              placeholder="Introduceți parola"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="expirationDate" class="form-label"
+              >Dată de expirare (opțional):</label>
+            <input
+              type="date"
+              class="form-control"
+              id="expirationDate"
+              name="expirationDate"
+            />
+          </div>
+          
+          
+          
+          <div class="mb-3">
+  <label for="accessLimit" class="form-label">Limită accesări (opțional):</label>
+  <input
+    type="number"
+    class="form-control"
+    id="accessLimit"
+    name="accessLimit"
+    placeholder="Introduceți limita de accesări"
+    min="1"
+  />
+   </div>
+</div>
+
+      <h2 class="custom-title text-center mt-5 fraunces-custom" style="font-size: 1.6rem; color: #273144;">Redirecționări curente</h2>
+
+      <!-- Input pentru căutare -->
+      <input
+        type="text"
+        id="searchInput"
+        class="form-control mb-3"
+        placeholder="Caută redirecționări..."
+        onkeyup="filterRedirects()"
+      />
+
+      <div
+        id="redirectList"
+        class="row row-cols-1 row-cols-md-2 g-4 mt-3"
+      ></div>
+
+      <!-- Secțiune pentru grafice -->
+      <h2 class="custom-title text-center mt-5 fraunces-custom" style="font-size: 1.6rem; color: #273144;">Statistici de redirecționare</h2>
+      <canvas id="redirectsChart" width="400" height="300"></canvas>
+      <!-- Container pentru grafic -->
+    </div>
+
+  
+  <script src="scripts.js"></script>
+  
+    <script>
+           
+      // Funcția pentru a încărca redirecționările curente
+function loadRedirects() {
+  fetch("/redirects")
+    .then((response) => response.json())
+    .then((data) => {
+      console.log("Data received:", data); // Verifică dacă datele sunt corecte
+      const redirectList = document.getElementById("redirectList");
+      redirectList.innerHTML = ""; // Curățăm lista
+
+      const labels = [];
+      const visitsData = [];
+      let activeRoutesCount = 0; // Variabilă pentru a număra rutele active
+
+      for (const [route, details] of Object.entries(data)) {
+        if (details.url) {
+          activeRoutesCount++; // Incrementăm numărul de rute active
+          console.log(`Numărul de rute active: ${activeRoutesCount}`);
+          updateImageBasedOnRoutes(activeRoutesCount);
+          
+          // Creăm elementul card pentru fiecare redirecționare
+          const card = document.createElement("div");
+          card.classList.add("col"); // Pentru layout responsive
+      
+      // Definește condițiile pentru iconiță și text:
+     const accessTypeIcon = details.password ? 'fas fa-lock' : 'fas fa-unlock';
+     const accessTypeText = details.password ? 'Protejat' : 'Liber';
+
+
+card.innerHTML = `
+    <div class="card h-100">
+        <div class="card-body">
+        
+        <h3 class="route-name fraunces-custom" style="color: #273144; font-size: 1.5rem; margin-bottom: 0.5rem;">
+        ${details.redirectName || 'Fără nume'}   
+    </h3>
+      <h5 class="card-title">
+          </i> ${route} |
+        <a href="https://qr-link.glitch.me/${route}" target="_blank" style="font-weight: normal; font-size: 1rem; text-decoration: none; color: inherit;">
+            https://qr-link.glitch.me/${route}
+            </h5>
+                </a>
+                <hr style="border-top: 1px solid #6b6c6d; margin-top: 0.5rem; margin-bottom: 1rem;">
+            </h5>
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="card-text">
+                    <strong class="roboto-bold" style="color: #273144; font-size: 1.4rem;">vizite:</strong>
+                    <span class="fraunces-custom" style="color: #39b54a; font-size: 2.4rem;">${details.visits || 0}</span> <br>
+                         
+                       ${details.accessLimit ? `<strong class="roboto-bold custom-font-size" style="color: #273144;">Limită accesări:</strong> <span class="roboto-normal custom-font-size" style="color: #273144; margin-right: 20px;">${details.accessLimit}</span><br>` : ""}
+                       ${details.expirationDate ? `<strong class="roboto-bold custom-font-size" style="color: #273144;">Expiră la:</strong> <span class="roboto-normal custom-font-size" style="margin-right: 20px;">${details.expirationDate}</span>` : ""}
+                       ${details.password ? `<strong class="roboto-bold custom-font-size" style="color: #273144;">Parolă:</strong> <span class="roboto-normal custom-font-size" style="color: #273144; margin-right: 20px;">${details.password}</span><br>` : ""}
+                       <strong class="roboto-bold custom-font-size" style="color: #273144;">URL destinație:</strong><a class="roboto-normal custom-font-size" href="${details.url}" target="_blank" style="text-decoration: none; color: inherit;">Link</a>
+                    
+                    </p>
+                </div>
+                <div class="qr-container" id="qrcode-${route}" style="margin-left: 20px;"></div>
+            </div>
+            <div class="mb-3"></div>
+            <div class="calendar-info">
+            <i class="fas fa-calendar-alt" style="color: #3384e5; margin-right: 4px;"></i>
+            <span class="custom-font-size" style="font-weight: normal;">${new Date(details.createdAt).toLocaleString('ro-RO', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}</span>
+            <i class="${accessTypeIcon}" style="color: #3384e5; margin-left: 10px;"></i>
+            <span class="custom-font-size" style="font-weight: normal; margin-left: 5px;">${accessTypeText}</span>
+            <span style="cursor: pointer; color: #3384e5; align-items: center;" onclick="copyToClipboard('https://qr-link.glitch.me/${route}')">
+            <i class="fas fa-copy" style="margin-left: 10px; margin-right: 5px;"></i>
+            <span class="custom-font-size" style="color: #273144;">Copiere</span>
+            </span> 
+            </div>
+            </div>
+            <div class="card-footer">
+        
+            <button class="btn btn-sm" style="background-color: #fff; color: #273144; border: 1px solid #e8ebf2;" onclick="openEditModal('${details.redirectName}', '${route}', '${details.url}', '${details.password || ""}', '${details.expirationDate || ""}')">
+            <i class="fas fa-edit" style="color: #273144; font-size: 1rem;"></i>
+            <span class="roboto-normal custom-font-size" style="color: #273144;">Editează</span>
+            </button>
+
+            <button class="btn btn-sm" style="background-color: #fff; color: #273144; border: 1px solid #e8ebf2;" onclick="deleteRedirect('${route}')">
+            <i class="fas fa-trash" style="color: #273144; font-size: 1rem;"></i>
+            <span class="roboto-normal custom-font-size" style="color: #273144;">Șterge</span>
+            </button>
+
+            <button class="btn btn-sm" style="background-color: #fff; color: #273144; border: 1px solid #e8ebf2;" onclick="downloadQRCode('${route}')">
+            <i class="fas fa-download" style="color: #273144; font-size: 1rem;"></i>
+            <span class="roboto-normal custom-font-size" style="color: #273144;">Descarcă</span>
+            </button>
+
+<button class="btn btn-sm btn-secondary" style="background-color: #fff; color: #273144; border: 1px solid #e8ebf2;" onclick="if (navigator.share) { navigator.share({ title: 'Redirecționare link', text: 'Check out this link: https://qr-link.glitch.me/${route}', url: 'https://qr-link.glitch.me/${route}' }) .then(() => console.log('Link shared successfully')) .catch((error) => console.error('Error sharing link:', error)); } else { alert('Sharing not supported by your browser.'); }">
+  <i class="fas fa-share"></i>
+  <span class="roboto-normal custom-font-size" style="color: #273144;">Distribuie</span>
+</button>
+
+        </div>
+    </div>
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+        <!-- Buton de închidere -->
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+
+        <!-- Titlu pentru modal -->
+        <h2>Editare Redirecționare</h2>
+
+        <!-- Formularul pentru editare, fiecare etichetă și câmp este într-un container pentru controlul spațiului -->
+        <div class="form-group">
+            <label for="editRedirectName" class="modal-label">Descriere rută</label>
+            <input type="text" id="editRedirectName" class="modal-input">
+        </div>
+        
+        <div class="form-group">
+            <label for="editRoute" class="modal-label">Rută</label>
+            <input type="text" id="editRoute" class="modal-input" disabled>
+        </div>
+
+        <div class="form-group">
+            <label for="editUrl" class="modal-label">URL Nou</label>
+            <input type="text" id="editUrl" class="modal-input">
+        </div>
+
+        <div class="form-group">
+            <label for="editPassword" class="modal-label">Parolă</label>
+            <input type="text" id="editPassword" class="modal-input">
+        </div>
+
+        <div class="form-group">
+            <label for="editExpirationDate" class="modal-label">Data Expirării</label>
+            <input type="date" id="editExpirationDate" class="modal-input">
+        </div>
+
+        <div class="form-group">
+            <label for="editAccessLimit" class="modal-label">Limită de Acces</label>
+            <input type="number" id="editAccessLimit" class="modal-input">
+        </div>
+
+        <!-- Buton pentru salvare -->
+        <button onclick="editRedirect()">Salvează Modificările</button>
+    </div>
+</div>
+`;
+        redirectList.appendChild(card);
+
+        // Generăm codul QR după ce cardul este adăugat în DOM
+        generateQRCode(route, `qrcode-${route}`);
+
+        // Populăm datele pentru grafic
+        labels.push(route);
+        visitsData.push(details.visits || 0);
+    }
+}
+
+      // Actualizăm graficul cu date
+      updateChart(labels, visitsData);
+    })
+    .catch((error) =>
+      console.error("Eroare la încărcarea redirecționărilor:", error)
+    );
+}
+
+    // Functia pentru butonul de copiere in clopboard
+    function copyToClipboard(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    alert('Ruta copiată: ' + text);
+}
+      // Funcția pentru a adăuga o nouă redirecționare
+document.getElementById("redirectForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const redirectName = document.getElementById("redirectName").value;
+    const route = document.getElementById("route").value;
+    const url = document.getElementById("url").value;
+    const password = document.getElementById("password").value;
+    const expirationDate = document.getElementById("expirationDate").value;
+    const accessLimit = document.getElementById("accessLimit").value;
+
+    fetch("/add-redirect", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            redirectName,  // Trimitem textul efectiv
+            route,
+            url,
+            password,
+            expirationDate,
+            accessLimit,
+        }),
+    })
+    .then((response) => response.json())
+    .then((data) => {
+        alert(data.message);
+        loadRedirects(); // Reîncărcăm lista după ce adăugăm redirecționarea
+    })
+    .catch((error) =>
+        console.error("Eroare la adăugarea redirecționării:", error)
+    );
+});
+
+      
+      
+      let redirectsChart; // Variabilă globală pentru graficul curent
+
+// Funcția pentru generarea graficului de redirecționări
+function updateChart(labels, visitsData) {
+    const ctx = document.getElementById("redirectsChart").getContext("2d");
+    // Dacă există un grafic anterior, distruge-l
+    if (redirectsChart) {
+        redirectsChart.destroy();
+    }
+    // Crearea noului grafic
+    redirectsChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: labels, // Numele rutelor
+            datasets: [
+                {
+                    label: "Număr de vizite",
+                    data: visitsData, // Numărul de vizite pentru fiecare rută
+                    backgroundColor: "rgba(54, 162, 235, 0.6)",
+                    borderColor: "rgba(54, 162, 235, 1)",
+                    borderWidth: 1,
+                },
+            ],
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                },
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        },
+    }); 
+} 
+
+
+
+
+      // Funcția pentru a șterge o redirecționare
+      function deleteRedirect(route) {
+        if (confirm(`Ești sigur că vrei să ștergi ruta ${route}?`)) {
+          fetch(`/delete-redirect/${route}`, { method: "DELETE" })
+            .then((response) => response.json())
+            .then((data) => {
+              alert(data.message);
+              loadRedirects(); // Reîncărcăm lista după ce ștergem redirecționarea
+            })
+            .catch((error) =>
+              console.error("Eroare la ștergerea redirecționării:", error)
+            );
+        }
+      }
+      
+      
+     // deschide fereastra de editare 
+    function openEditModal(redirectName, route, url, password, expirationDate, accessLimit) {
+        
+    // Actualizăm câmpurile din modală cu datele curente ale redirecționării
+    document.getElementById('editRedirectName').value = redirectName || 'Fără nume'; 
+    document.getElementById('editRoute').value = route;
+    document.getElementById('editUrl').value = url;
+    document.getElementById('editPassword').value = password || '';
+    document.getElementById('editExpirationDate').value = expirationDate || '';
+    document.getElementById('editAccessLimit').value = accessLimit || ''; 
+    document.getElementById('editModal').style.display = 'block';
+    
+    // Afișăm modalul
+    const modal = document.getElementById('editModal');
+    modal.style.display = 'block';
+}
+   // Funcție pentru a închide modalul
+    function closeModal() {
+        document.getElementById('editModal').style.display = 'none';
+    }
+      
+      // Funcția pentru a edita o redirecționare
+    function editRedirect() {
+    // Preluăm valorile din câmpurile modalului
+    const newRedirectName = document.getElementById('editRedirectName').value;
+    const route = document.getElementById('editRoute').value;
+    const newUrl = document.getElementById('editUrl').value;
+    const newPassword = document.getElementById('editPassword').value;
+    const newExpirationDate = document.getElementById('editExpirationDate').value;
+    const newAccessLimit = document.getElementById('editAccessLimit').value;
+
+    // Creăm obiectul cu datele de actualizat
+    const updateData = {
+        newRedirectName: newRedirectName || "Fără nume",
+        route: route,
+        newUrl: newUrl,
+        newPassword: newPassword,
+        newExpirationDate: newExpirationDate,
+        newAccessLimit: newAccessLimit ? parseInt(newAccessLimit, 10) : undefined // Convertim la număr, dacă este specificat
+    };
+
+    // Trimitem o cerere POST către server pentru a actualiza redirecționarea
+    fetch(`/edit-redirect`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(updateData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.message) {
+            console.log("Redirecționare actualizată:", data);
+            // Închidem modalul după actualizare
+            document.getElementById('editModal').style.display = 'none';
+        } else {
+          console.error("Eroare la actualizarea redirecționării:", data);
+        }
+          loadRedirects(); // Reîncărcăm lista după ce adăugăm redirecționarea
+    })
+    .catch(error => console.error("Eroare la comunicarea cu serverul:", error));
+}
+
+
+      // Funcția pentru a genera cod QR
+    function generateQRCode(route, containerId) {
+    const baseUrl = 'https://qr-link.glitch.me/';
+    const qrText = `${baseUrl}/${route}`; // Generăm URL-ul complet
+    const qrCodeContainer = document.getElementById(containerId);
+
+    if (qrCodeContainer) {
+        qrCodeContainer.innerHTML = ''; // Curăță containerul QR existent
+
+        // Generăm codul QR și specificăm SVG ca format
+        new QRCode(qrCodeContainer, {
+            text: qrText,
+            width: 130,
+            height: 130,
+            correctLevel: QRCode.CorrectLevel.L, // Nivel de corectare ridicat
+            useSVG: true // Asigură-te că generezi un SVG
+        });
+    } else {
+        console.error(`Elementul cu id-ul ${containerId} nu a fost găsit.`);
+    }
+}
+
+
+
+// Funcția pentru a descărca codul QR
+async function downloadQRCode(route) {
+    const baseUrl = 'https://qr-link.glitch.me/';
+    const qrText = `${baseUrl}/${route}`;
+    const qrCodeContainer = document.createElement('div');
+
+    // Generăm un cod QR într-un container temporar
+    new QRCode(qrCodeContainer, {
+        text: qrText,
+        width: 1000,
+        height: 1000,
+        correctLevel: QRCode.CorrectLevel.L
+    });
+
+    // După ce codul QR este generat
+    setTimeout(() => {
+        const canvas = qrCodeContainer.querySelector('canvas');
+        if (canvas) {
+            // Convertim canvas-ul într-un blob pentru compatibilitate
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob);
+                const downloadLink = document.createElement('a');
+                downloadLink.href = url;
+                downloadLink.download = `${route}_QRCode.png`;
+
+                // Forțăm descărcarea folosind click pe Android
+                downloadLink.click();
+
+                // Eliberăm URL-ul temporar
+                URL.revokeObjectURL(url);
+            }, 'image/png');
+        } else {
+            console.error('Eroare la generarea QR Code-ului.');
+        }
+    }, 500); // Așteptare scurtă pentru asigurarea generării canvas-ului
+}
+
+      
+      
+
+      // Funcția pentru a filtra redirecționările
+      function filterRedirects() {
+        const input = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const items = document.querySelectorAll("#redirectList .card");
+
+        items.forEach((item) => {
+          const text = item.textContent.toLowerCase();
+          item.style.display = text.includes(input) ? "" : "none";
+        });
+      }
+      
+       // Funcția de deschidere/închidere meniu
+    function toggleMenu() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("overlay");
+        
+        const isOpen = sidebar.classList.toggle("open");
+        overlay.classList.toggle("show", isOpen);
+    }
+
+    // Funcția de închidere meniu
+    function closeMenu() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("overlay");
+
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+    }
+
+
+      // Încărcăm redirecționările când pagina este deschisă
+      loadRedirects();
+    </script>
+  </body>
+</html>

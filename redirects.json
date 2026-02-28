@@ -1,0 +1,91 @@
+{
+  "redirects": {
+    "xavia": {
+      "redirectName": "Keep Alive",
+      "url": "https://www.google.ro",
+      "password": "",
+      "expirationDate": "",
+      "accessLimit": null,
+      "visits": 24423,
+      "createdAt": "2025-03-07T20:49:34.139Z",
+      "visitCount": 0
+    },
+    "eink": {
+      "redirectName": "E-ink Kindle",
+      "url": "http://thundering-bony-melody.glitch.me",
+      "password": "",
+      "expirationDate": "",
+      "accessLimit": null,
+      "visits": 54652,
+      "createdAt": "2025-04-01T07:24:53.128Z",
+      "visitCount": 0
+    },
+    "update-image": {
+      "redirectName": "Update image",
+      "url": "http://thundering-bony-melody.glitch.me/screenshot-grayscale.png",
+      "password": "",
+      "expirationDate": "",
+      "accessLimit": null,
+      "visits": 2289,
+      "createdAt": "2025-04-01T07:25:01.184Z",
+      "visitCount": 0
+    },
+    "update-battery": {
+      "redirectName": "Update Battery",
+      "url": "http://thundering-bony-melody.glitch.me/updateBattery",
+      "password": "",
+      "expirationDate": "",
+      "accessLimit": null,
+      "visits": 2288,
+      "createdAt": "2025-04-01T07:25:07.181Z",
+      "visitCount": 0
+    },
+    "battery-latest": {
+      "redirectName": "ESP battery latest",
+      "url": "https://thundering-bony-melody.glitch.me/battery/latest",
+      "password": "",
+      "expirationDate": "",
+      "accessLimit": null,
+      "visits": 18,
+      "createdAt": "2025-04-01T07:25:16.180Z",
+      "visitCount": 0
+    },
+    "update-voltage": {
+      "redirectName": "Update Voltage",
+      "url": "https://thundering-bony-melody.glitch.me/updateVoltage",
+      "password": "",
+      "expirationDate": "",
+      "accessLimit": null,
+      "visits": 0,
+      "createdAt": "2025-04-01T07:25:23.381Z",
+      "visitCount": 0
+    },
+    "kilostop": {
+      "redirectName": "Recenzie KiloStop Junior",
+      "url": "https://search.google.com/local/writereview?placeid=ChIJ86A6coQBskARfaW0HfZ_b4M",
+      "password": "",
+      "expirationDate": "",
+      "accessLimit": null,
+      "visits": 31,
+      "createdAt": "2025-03-14T10:31:57.936Z"
+    },
+    "recenzie-kilostop": {
+      "redirectName": "Recenzie KiloStop browser",
+      "url": "https://kilostop-junior-landing-page.glitch.me/redirect.html",
+      "password": "",
+      "expirationDate": "",
+      "accessLimit": null,
+      "visits": 14,
+      "createdAt": "2025-03-20T11:00:50.040Z"
+    },
+    "recenzie-kilostop-maps": {
+      "redirectName": "Recenzie KiloStop maps",
+      "url": "https://kilostop-junior-landing-page.glitch.me/redirect-maps.html",
+      "password": "",
+      "expirationDate": "",
+      "accessLimit": null,
+      "visits": 37,
+      "createdAt": "2025-03-20T11:01:22.195Z"
+    }
+  }
+}
